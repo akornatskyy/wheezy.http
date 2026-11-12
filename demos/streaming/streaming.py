@@ -8,7 +8,7 @@ from wheezy.http import (
 )
 
 
-class HTTPTextStreamingResponse(object):
+class HTTPTextStreamingResponse:
     status_code = 200
     cache_profile = None
 

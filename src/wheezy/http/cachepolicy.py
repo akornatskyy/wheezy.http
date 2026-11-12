@@ -3,7 +3,7 @@ from wheezy.core.datetime import format_http_datetime, total_seconds
 SUPPORTED = ["no-cache", "private", "public"]
 
 
-class HTTPCachePolicy(object):
+class HTTPCachePolicy:
     """Controls cache specific http headers."""
 
     modified = None
@@ -47,14 +47,14 @@ class HTTPCachePolicy(object):
     def fail_no_cache(self, option):
         if self.is_no_cache:
             raise AssertionError(
-                option + " is not valid " "for no-cache cacheability"
+                option + " is not valid for no-cache cacheability"
             )
         return True
 
     def assert_public(self, option):
         if not self.is_public:
             raise AssertionError(
-                option + " is valid for " "public cacheability only"
+                option + " is valid for public cacheability only"
             )
         return True
 

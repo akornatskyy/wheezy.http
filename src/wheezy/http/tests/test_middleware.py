@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import Mock
 
 from wheezy.http.cache import (
@@ -21,7 +21,7 @@ from wheezy.http.middleware import (
 from wheezy.http.request import HTTPRequest
 from wheezy.http.response import HTTPResponse
 
-UTC = timezone.utc
+UTC = UTC
 
 
 class HTTPCacheMiddlewareFactoryTestCase(unittest.TestCase):
@@ -32,7 +32,7 @@ class HTTPCacheMiddlewareFactoryTestCase(unittest.TestCase):
         missing.
         """
 
-        class Cache(object):
+        class Cache:
             get = incr = set = set_multi = None
 
         cache = Cache()

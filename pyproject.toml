@@ -74,3 +74,10 @@ consider_namespace_packages = true
 [tool.coverage.run]
 source = ["src/wheezy/http"]
 omit = ["*/test_*.py", "*/tests/*", "src/wheezy/http/_cgi.py"]
+
+[tool.ruff]
+line-length = 79
+extend-exclude = ["src/wheezy/http/_cgi.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "N", "C90", "UP"]

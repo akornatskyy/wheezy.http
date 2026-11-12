@@ -6,7 +6,7 @@ from wheezy.core.url import UrlParts
 from wheezy.http.parse import parse_cookie, parse_multipart, parse_qs
 
 
-class HTTPRequest(object):
+class HTTPRequest:
     """Represent HTTP request. ``environ`` variables
     are accessable via attributes.
     """

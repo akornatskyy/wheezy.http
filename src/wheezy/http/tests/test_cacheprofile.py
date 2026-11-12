@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from unittest.mock import Mock, patch
 
 from wheezy.core.datetime import parse_http_datetime
@@ -11,7 +11,7 @@ from wheezy.http.cacheprofile import (  # isort:skip
     SUPPORTED,
 )
 
-UTC = timezone.utc
+UTC = UTC
 
 
 class SupportedCacheabilityTestCase(unittest.TestCase):

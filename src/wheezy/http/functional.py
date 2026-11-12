@@ -23,7 +23,7 @@ DEFAULT_ENVIRON = {
 }
 
 
-class PageMixin(object):
+class PageMixin:
     """Page form submit use case."""
 
     def form(self):
@@ -56,7 +56,7 @@ class PageMixin(object):
         return self.client.ajax_submit(form)
 
 
-class BenchmarkMixin(object):  # pragma: nocover
+class BenchmarkMixin:  # pragma: nocover
     """Benchmark test case helper."""
 
     def benchmark(self, targets, number=1000):
@@ -68,7 +68,7 @@ class BenchmarkMixin(object):  # pragma: nocover
         )
 
 
-class WSGIClient(object):
+class WSGIClient:
     """WSGI client simulates WSGI requests in order to accomplish
     functional testing for any WSGI application.
     """
@@ -278,7 +278,7 @@ class WSGIClient(object):
 
         if self.cookies:
             environ["HTTP_COOKIE"] = "; ".join(
-                "%s=%s" % cookie for cookie in self.cookies.items()
+                f"{name}={value}" for name, value in self.cookies.items()
             )
         elif "HTTP_COOKIE" in environ:
             del environ["HTTP_COOKIE"]
@@ -317,7 +317,7 @@ class WSGIClient(object):
         return self.status_code
 
 
-class Form(object):
+class Form:
     """Form class represent HTML form. It stores form tag attributes,
     params that can be used in form submission as well as related
     HTML elements.
@@ -354,7 +354,7 @@ class Form(object):
                 self.params[name] = [value]
 
 
-class FormTarget(object):
+class FormTarget:
     """FormTarget finds forms and elements like input, select, etc."""
 
     def __init__(self):
@@ -404,7 +404,7 @@ class FormTarget(object):
 try:  # pragma: nocover
     from lxml.etree import HTMLParser, fromstring
 
-    class HTMLParserAdapter(object):
+    class HTMLParserAdapter:
         def __init__(self, target):
             self.start = target.handle_starttag
             self.end = target.handle_endtag
@@ -425,7 +425,7 @@ except ImportError:  # pragma: nocover
 
     class HTMLParserAdapter(HTMLParser):
         def __init__(self, target):
-            super(HTMLParserAdapter, self).__init__()
+            super().__init__()
             self.strict = True
             self.reset()
             self.target = target

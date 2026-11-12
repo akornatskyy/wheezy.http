@@ -161,7 +161,7 @@ def json_response(obj, encoding="UTF-8"):
     return response
 
 
-class HTTPResponse(object):
+class HTTPResponse:
     """HTTP response.
 
     Response headers Content-Length and Cache-Control

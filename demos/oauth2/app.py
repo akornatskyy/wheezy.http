@@ -21,14 +21,14 @@ from wheezy.http.parse import parse_qs
 # region: foundation
 
 
-class Token(object):
+class Token:
     def __init__(self, name, access_token, expires_in):
         self.name = name
         self.access_token = str(access_token)
         self.expires = int(time()) + expires_in
 
 
-class OAuth2Client(object):
+class OAuth2Client:
     def __init__(
         self,
         client_id,
@@ -130,7 +130,7 @@ class OAuth2FacebookClient(OAuth2Client):
     def __init__(
         self, client_id, client_secret, redirect_uri, scope, api_client=None
     ):
-        super(OAuth2FacebookClient, self).__init__(
+        super().__init__(
             name="facebook",
             client_id=client_id,
             client_secret=client_secret,
@@ -177,7 +177,7 @@ class OAuth2YahooClient(OAuth2Client):
     def __init__(
         self, client_id, client_secret, redirect_uri, api_client=None
     ):
-        super(OAuth2YahooClient, self).__init__(
+        super().__init__(
             name="yahoo",
             client_id=client_id,
             client_secret=client_secret,
@@ -263,7 +263,7 @@ def oauth2(request):
 # region: API clients
 
 
-class GoogleAPIClient(object):
+class GoogleAPIClient:
     def __init__(self, access_token):
         self.client = HTTPClient(
             "https://www.googleapis.com",
@@ -277,7 +277,7 @@ class GoogleAPIClient(object):
         return attrdict(email=m.email)
 
 
-class WindowsAPIClient(object):
+class WindowsAPIClient:
     def __init__(self, access_token):
         self.client = HTTPClient(
             "https://apis.live.net/v5.0/",
@@ -291,7 +291,7 @@ class WindowsAPIClient(object):
         return attrdict(email=m.emails.preferred)
 
 
-class FacebookAPIClient(object):
+class FacebookAPIClient:
     def __init__(self, access_token):
         self.client = HTTPClient(
             "https://graph.facebook.com/",
@@ -305,7 +305,7 @@ class FacebookAPIClient(object):
         return attrdict(email=m["email"])
 
 
-class LinkedInAPIClient(object):
+class LinkedInAPIClient:
     def __init__(self, access_token):
         self.client = HTTPClient(
             "https://api.linkedin.com/v1/",
@@ -322,7 +322,7 @@ class LinkedInAPIClient(object):
         return attrdict(email=m.emailAddress)
 
 
-class YahooAPIClient(object):
+class YahooAPIClient:
     def __init__(self, access_token):
         self.client = HTTPClient(
             "https://query.yahooapis.com/v1/yql",

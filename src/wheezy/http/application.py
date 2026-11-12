@@ -17,7 +17,7 @@ def wrap_middleware(following, func):
     return lambda request: func(request, following)
 
 
-class WSGIApplication(object):
+class WSGIApplication:
     """The application object is simply a WSGI callable object.
 
     ``middleware`` is any callable of the following

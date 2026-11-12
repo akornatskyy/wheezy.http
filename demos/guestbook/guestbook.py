@@ -34,7 +34,7 @@ gz = gzip_transform(compress_level=9, min_length=250)
 greetings = []
 
 
-class Greeting(object):
+class Greeting:
     author = ""
     message = ""
 
@@ -56,15 +56,13 @@ def welcome(request):
 </form>""")
     for greeting in greetings:
         response.write(
-            "<p>On %s, <b>%s</b> wrote:"
-            % (
-                greeting.date.strftime("%m/%d/%Y %I:%M %p"),
-                greeting.author or "anonymous",
-            )
+            f"<p>On {greeting.date.strftime('%m/%d/%Y %I:%M %p')}, "
+            f"<b>{greeting.author or 'anonymous'}</b> wrote:"
         )
         response.write(
-            "<blockquote>%s</blockquote></p>"
-            % greeting.message.replace("\n", "<br/>")
+            "<blockquote>"
+            + greeting.message.replace("\n", "<br/>")
+            + "</blockquote></p>"
         )
     response.write("</body></html>")
     response.cache_dependency = ("greetings",)

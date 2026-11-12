@@ -1,13 +1,13 @@
 import re
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from wheezy.core.datetime import parse_http_datetime
 
 from wheezy.http.config import bootstrap_http_defaults
 from wheezy.http.cookie import HTTPCookie
 
-UTC = timezone.utc
+UTC = UTC
 
 
 class HTTPCookieTestCase(unittest.TestCase):

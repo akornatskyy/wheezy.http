@@ -1,11 +1,11 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from time import time
 
 from wheezy.core.datetime import format_http_datetime, total_seconds
 
 from wheezy.http.cachepolicy import HTTPCachePolicy
 
-UTC = timezone.utc
+UTC = UTC
 CACHEABILITY = {
     "none": "no-cache",
     "server": "no-cache",
@@ -18,7 +18,7 @@ SUPPORTED = CACHEABILITY.keys()
 fromtimestamp = datetime.fromtimestamp
 
 
-class CacheProfile(object):
+class CacheProfile:
     """Combines a number of setting applicable to http cache policy
     as well as server side cache.
     """
@@ -80,7 +80,7 @@ class CacheProfile(object):
         Defaults to ``None`` and substituted depending on profile
         strategy.
         """
-        return None
+        return
 
     def client_policy(self):
         """Returns ``private`` or ``public`` http cache policy
@@ -106,7 +106,7 @@ class CacheProfile(object):
         return policy
 
 
-class RequestVary(object):
+class RequestVary:
     """Designed to compose a key depending on number of values, including:
     query, form, environ.
     """

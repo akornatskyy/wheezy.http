@@ -98,7 +98,7 @@ def make_etag_crc32(hasher):
 etag_md5crc32 = make_etag_crc32(md5)
 
 
-class SurfaceResponse(object):
+class SurfaceResponse:
     """WSGI wrapper that returns ``response`` headers and buffer."""
 
     __slots__ = ("inner",)
@@ -113,7 +113,7 @@ class SurfaceResponse(object):
         return self.inner.buffer
 
 
-class NotModifiedResponse(object):
+class NotModifiedResponse:
     """Not modified cachable response."""
 
     status_code = 304
@@ -131,7 +131,7 @@ class NotModifiedResponse(object):
         return []
 
 
-class CacheableResponse(object):
+class CacheableResponse:
     """Cachable response."""
 
     status_code = 200

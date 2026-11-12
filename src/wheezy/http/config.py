@@ -6,4 +6,3 @@ def bootstrap_http_defaults(options):
     options.setdefault("HTTP_COOKIE_SAMESITE", None)
     options.setdefault("HTTP_COOKIE_SECURE", False)
     options.setdefault("HTTP_COOKIE_HTTPONLY", False)
-    return None

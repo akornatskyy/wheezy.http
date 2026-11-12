@@ -1,12 +1,12 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from time import time
 
 from wheezy.core.datetime import format_http_datetime
 
-UTC = timezone.utc
+UTC = UTC
 
 
-class HTTPCookie(object):
+class HTTPCookie:
     """HTTP Cookie
     http://www.ietf.org/rfc/rfc2109.txt
 
@@ -15,14 +15,14 @@ class HTTPCookie(object):
     """
 
     __slots__ = (
-        "name",
-        "value",
-        "path",
-        "expires",
         "domain",
-        "secure",
+        "expires",
         "httponly",
+        "name",
+        "path",
         "samesite",
+        "secure",
+        "value",
     )
 
     def __init__(

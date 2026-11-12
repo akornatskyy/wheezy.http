@@ -13,7 +13,7 @@ def welcome(request):
     if not request.ajax:
         return bad_request()
     name = request.form["name"][0]
-    return json_response({"message": "Welcome, %s!" % name})
+    return json_response({"message": f"Welcome, {name}!"})
 
 
 def router_middleware(request, following):

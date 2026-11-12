@@ -36,22 +36,32 @@ __version__ = "2.6"
 # Imports
 # =======
 
-from io import StringIO, BytesIO, TextIOWrapper
-from collections.abc import Mapping
-import sys
-import os
-import urllib.parse
-from email.parser import FeedParser
-from email.message import Message
 import html
 import locale
+import os
+import sys
 import tempfile
+import urllib.parse
 import warnings
+from collections.abc import Mapping
+from email.message import Message
+from email.parser import FeedParser
+from io import BytesIO, StringIO, TextIOWrapper
 
-__all__ = ["MiniFieldStorage", "FieldStorage", "parse", "parse_multipart",
-           "parse_header", "test", "print_exception", "print_environ",
-           "print_form", "print_directory", "print_arguments",
-           "print_environ_usage"]
+__all__ = [
+    "FieldStorage",
+    "MiniFieldStorage",
+    "parse",
+    "parse_header",
+    "parse_multipart",
+    "print_arguments",
+    "print_directory",
+    "print_environ",
+    "print_environ_usage",
+    "print_exception",
+    "print_form",
+    "test",
+]
 
 
 # warnings._deprecated(__name__, remove=(3,13))
@@ -105,7 +115,6 @@ def dolog(fmt, *args):
 
 def nolog(*allargs):
     """Dummy function, assigned to log when logging is disabled."""
-    pass
 
 def closelog():
     """Close the log file."""
@@ -212,7 +221,7 @@ def parse_multipart(fp, pdict, encoding="utf-8", errors="replace", separator='&'
     # RFC 2046, Section 5.1 : The "multipart" boundary delimiters are always
     # represented as 7bit US-ASCII.
     boundary = pdict['boundary'].decode('ascii')
-    ctype = "multipart/form-data; boundary={}".format(boundary)
+    ctype = f"multipart/form-data; boundary={boundary}"
     headers = Message()
     headers.set_type(ctype)
     try:

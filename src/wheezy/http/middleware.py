@@ -1,4 +1,4 @@
-from datetime import timezone
+from datetime import UTC
 
 from wheezy.core.datetime import parse_http_datetime
 
@@ -10,10 +10,8 @@ from wheezy.http.cache import (
 from wheezy.http.cacheprofile import RequestVary
 from wheezy.http.response import HTTPResponse
 
-UTC = timezone.utc
 
-
-class HTTPCacheMiddleware(object):
+class HTTPCacheMiddleware:
     """HTTP cache middleware."""
 
     def __init__(self, cache, middleware_vary):
@@ -133,7 +131,7 @@ def http_cache_middleware_factory(options):
     return HTTPCacheMiddleware(cache=cache, middleware_vary=middleware_vary)
 
 
-class WSGIAdapterMiddleware(object):
+class WSGIAdapterMiddleware:
     """WSGI adapter middleware."""
 
     def __init__(self, wsgi_app):
@@ -172,7 +170,7 @@ def wsgi_adapter_middleware_factory(options):
     return WSGIAdapterMiddleware(wsgi_app)
 
 
-class EnvironCacheAdapterMiddleware(object):
+class EnvironCacheAdapterMiddleware:
     """WSGI environ cache adapter middleware."""
 
     def __call__(self, request, following):
