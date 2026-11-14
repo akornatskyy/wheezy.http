@@ -196,6 +196,8 @@ class HTTPResponse:
         """Redirect response to ``absolute_url`` and sets
         ``status_code``.
         """
+        if "\r" in absolute_url or "\n" in absolute_url:
+            raise ValueError("invalid redirect url")
         self.status_code = status_code
         self.headers.append(("Location", absolute_url))
 

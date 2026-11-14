@@ -3,8 +3,6 @@ from time import time
 
 from wheezy.core.datetime import format_http_datetime
 
-UTC = UTC
-
 
 class HTTPCookie:
     """HTTP Cookie
@@ -78,8 +76,11 @@ class HTTPCookie:
         directives = []
         append = directives.append
         append(self.name + "=")
-        if self.value:
-            append(self.value)
+        value = self.value
+        if value:
+            if "\r" in value or "\n" in value or ";" in value:
+                raise ValueError("invalid character in cookie")
+            append(value)
         if self.domain:
             append("; domain=" + self.domain)
         if self.expires:

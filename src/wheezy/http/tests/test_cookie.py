@@ -17,6 +17,10 @@ class HTTPCookieTestCase(unittest.TestCase):
         self.options = options = {}
         bootstrap_http_defaults(options)
 
+    def test_header_name(self):
+        cookie = HTTPCookie("x", options=self.options)
+        assert "Set-Cookie" == cookie.http_set_cookie("UTF-8")[0]
+
     def test_default_init(self):
         """Check Set-Cookie HTTP header with defaults."""
         cookie = HTTPCookie("x", options=self.options)
@@ -29,11 +33,43 @@ class HTTPCookieTestCase(unittest.TestCase):
         header = cookie.http_set_cookie("UTF-8")[1]
         assert "x=1; path=/" == header
 
+    def test_rejects_injection(self):
+        for bad in ("a\r\nb", "a\rb", "a\nb", "a;b", "\n", ";", "a; domain=x"):
+            with self.subTest(value=bad):
+                cookie = HTTPCookie("x", value=bad, options=self.options)
+                with self.assertRaises(ValueError):
+                    cookie.http_set_cookie("UTF-8")
+
+    def test_accepts_safe_value(self):
+        """Characters other than CR, LF and ; are passed through."""
+        for ok in ("a b", "a=b", "a,b", "a%0D%0Ab", "é", "0"):
+            with self.subTest(value=ok):
+                cookie = HTTPCookie("x", value=ok, options=self.options)
+                header = cookie.http_set_cookie("UTF-8")[1]
+                assert f"x={ok}; path=/" == header
+
+    def test_empty_value(self):
+        cookie = HTTPCookie("x", value="", options=self.options)
+        assert "x=; path=/" == cookie.http_set_cookie("UTF-8")[1]
+
     def test_path(self):
         """Check path option."""
         cookie = HTTPCookie("x", path="/welcome", options=self.options)
         header = cookie.http_set_cookie("UTF-8")[1]
         assert "x=; path=/welcome" == header
+
+    def test_empty_path(self):
+        cookie = HTTPCookie("x", path=None, options=self.options)
+        assert "x=" == cookie.http_set_cookie("UTF-8")[1]
+
+    def test_expires(self):
+        cookie = HTTPCookie(
+            "x",
+            expires=datetime(2030, 1, 2, 3, 4, 5, tzinfo=UTC),
+            options=self.options,
+        )
+        header = cookie.http_set_cookie("UTF-8")[1]
+        assert "x=; expires=Wed, 02 Jan 2030 03:04:05 GMT; path=/" == header
 
     def test_max_age(self):
         """Check max_age option."""
@@ -43,6 +79,15 @@ class HTTPCookieTestCase(unittest.TestCase):
         expires = parse_http_datetime(http_expires).replace(tzinfo=UTC)
         assert expires > datetime.now(UTC) - timedelta(seconds=1)
         assert expires < datetime.now(UTC) + timedelta(seconds=100)
+
+    def test_max_age_overrides_expires(self):
+        cookie = HTTPCookie(
+            "x",
+            expires=datetime(2030, 1, 2, 3, 4, 5, tzinfo=UTC),
+            max_age=100,
+            options=self.options,
+        )
+        assert datetime(2030, 1, 1, tzinfo=UTC) > cookie.expires
 
     def test_domain_from_options(self):
         """Check domain from options."""
@@ -99,6 +144,41 @@ class HTTPCookieTestCase(unittest.TestCase):
         cookie = HTTPCookie("x", httponly=True, options=self.options)
         header = cookie.http_set_cookie("UTF-8")[1]
         assert "x=; path=/; httponly" == header
+
+    def test_explicit_overrides_options(self):
+        options = self.options
+        options["HTTP_COOKIE_DOMAIN"] = ".a.org"
+        options["HTTP_COOKIE_SAMESITE"] = "strict"
+        options["HTTP_COOKIE_SECURE"] = True
+        options["HTTP_COOKIE_HTTPONLY"] = True
+        cookie = HTTPCookie(
+            "x",
+            domain=".b.org",
+            samesite="lax",
+            secure=False,
+            httponly=False,
+            options=options,
+        )
+        header = cookie.http_set_cookie("UTF-8")[1]
+        assert "x=; domain=.b.org; path=/; samesite=lax" == header
+
+    def test_all_directives(self):
+        cookie = HTTPCookie(
+            "x",
+            value="1",
+            path="/p",
+            expires=datetime(2030, 1, 2, 3, 4, 5, tzinfo=UTC),
+            domain=".a.org",
+            secure=True,
+            httponly=True,
+            samesite="none",
+            options=self.options,
+        )
+        header = cookie.http_set_cookie("UTF-8")[1]
+        assert (
+            "x=1; domain=.a.org; expires=Wed, 02 Jan 2030 03:04:05 GMT; "
+            "path=/p; samesite=none; secure; httponly" == header
+        )
 
     def test_delete(self):
         """Check delete method."""

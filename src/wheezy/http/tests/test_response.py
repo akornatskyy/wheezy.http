@@ -22,3 +22,15 @@ class ShortcutsTestCase(unittest.TestCase):
         mock_json_encode.assert_called_once_with({})
 
         assert "200 OK" == res.get_status()
+
+    def test_redirect(self):
+        """redirect sets status and Location."""
+        res = response.redirect("/x")
+        assert "302 Found" == res.status
+        assert ("Location", "/x") in res.headers
+
+    def test_redirect_invalid_url(self):
+        """redirect rejects CR/LF (header injection)."""
+        for url in ("/x\r\nfoo", "/x\nfoo", "/x\rfoo"):
+            with self.assertRaises(ValueError):
+                response.redirect(url)
